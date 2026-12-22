@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://ckk3.dev/pt/">
   <link rel="alternate" hreflang="en" href="https://ckk3.dev/">
   <link rel="alternate" hreflang="pt-BR" href="https://ckk3.dev/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://ckk3.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Luis Gustavo Mota — Desenvolvedor Backend (Python / Django)">
   <meta property="og:description" content="Desenvolvedor backend com 4 anos de experiência profissional em Python e Django. Contribuidor do Strawberry GraphQL. Caxias, Maranhão.">
@@ -271,6 +272,12 @@
       var next = current === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  </script>
+  <script>
+    // Remember a language picked by hand, so the automatic choice never overrides it.
+    document.querySelector('.lang a').addEventListener('click', function () {
+      try { localStorage.setItem('lang', 'en'); } catch (e) {}
     });
   </script>
 </body>

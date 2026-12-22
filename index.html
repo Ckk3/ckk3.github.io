@@ -9,12 +9,23 @@
   <link rel="canonical" href="https://ckk3.dev/">
   <link rel="alternate" hreflang="en" href="https://ckk3.dev/">
   <link rel="alternate" hreflang="pt-BR" href="https://ckk3.dev/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://ckk3.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Luis Gustavo Mota — Backend Developer (Python / Django)">
   <meta property="og:description" content="Backend developer with 4 years of professional Python and Django experience. Contributor to Strawberry GraphQL. Based in Caxias, Maranhão, Brazil.">
   <meta property="og:url" content="https://ckk3.dev/">
   <meta property="og:image" content="https://ckk3.dev/images/ckk-profile-pic.png">
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <script>
+    // Open the Portuguese version for Portuguese browsers, unless the visitor picked a language before.
+    (function () {
+      try {
+        var lang = localStorage.getItem('lang');
+        if (!lang) lang = /^pt\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'pt' : 'en';
+        if (lang === 'pt') location.replace('/pt/' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <script>
     (function () {
       try {
@@ -271,6 +282,12 @@
       var next = current === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  </script>
+  <script>
+    // Remember a language picked by hand, so the automatic choice never overrides it.
+    document.querySelector('.lang a').addEventListener('click', function () {
+      try { localStorage.setItem('lang', 'pt'); } catch (e) {}
     });
   </script>
 </body>
